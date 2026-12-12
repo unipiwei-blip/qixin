@@ -63,8 +63,8 @@ button,input,select,textarea{font:inherit}
 .brand-mark::after{content:"";position:absolute;width:22px;height:1px;background:var(--accent);transform:rotate(-45deg);opacity:.6}
 .brand-name{color:var(--white)}
 .brand-name span{color:var(--accent)}
-.nav{display:flex;align-items:center;gap:30px}
-.nav a{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s;position:relative}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .2s;position:relative}
 .nav a:hover,.nav a.active{color:var(--accent)}
 .nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--accent)}
 .nav-cta{padding:10px 18px;border:1px solid var(--accent);color:var(--accent)!important;border-radius:2px}
@@ -227,6 +227,14 @@ section{padding:96px 0}
 .app-links a{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--accent);border-bottom:1px solid transparent}
 .app-links a:hover{border-bottom-color:var(--accent)}
 
+/* ---------- order process steps ---------- */
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step-card{background:var(--panel);border:1px solid var(--line-soft);padding:30px 22px;text-align:center;transition:.25s}
+.step-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.step-no{font-family:var(--font-display);font-size:34px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:14px}
+.step-card h3{font-size:16px;font-weight:800;color:var(--white);margin-bottom:10px}
+.step-card p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+
 /* ---------- FAQ ---------- */
 .faq-list{max-width:880px;margin:0 auto}
 .faq-item{background:var(--panel);border:1px solid var(--line-soft);padding:24px 30px;margin-bottom:14px}
@@ -276,7 +284,8 @@ section{padding:96px 0}
 @media(max-width:1080px){
   .cat-grid,.product-grid{grid-template-columns:repeat(3,1fr)}
   .app-grid{grid-template-columns:repeat(3,1fr)}
-  .nav{gap:18px}
+  .nav{gap:12px}
+  .nav a{font-size:10px;letter-spacing:.04em}
 }
 @media(max-width:860px){
   .nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg-2);flex-direction:column;align-items:stretch;padding:18px 24px 24px;border-bottom:1px solid var(--line-soft)}
@@ -293,12 +302,14 @@ section{padding:96px 0}
   .footer-contact{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr}
   .app-grid{grid-template-columns:1fr 1fr}
+  .step-grid{grid-template-columns:1fr 1fr}
   .qr-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
   section{padding:66px 0}
   .cat-grid,.product-grid{grid-template-columns:1fr}
   .app-grid{grid-template-columns:1fr}
+  .step-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .hero h1{font-size:46px}

@@ -44,6 +44,9 @@ function header(active, base = "") {
     <nav class="nav" id="mainNav">
       ${link('index.html', 'Home', 'home')}
       ${link('products.html', 'Products', 'products')}
+      ${link('applications.html', 'Applications', 'applications')}
+      ${link('capabilities.html', 'Manufacturing &amp; OEM', 'capabilities')}
+      ${link('process.html', 'How to Order', 'process')}
       ${link('about.html', 'About', 'about')}
       ${link('inquiry.html', 'Inquiry', 'inquiry')}
       ${link('contact.html', 'Contact', 'contact')}
@@ -68,7 +71,7 @@ function footer(base = "") {
     </div>
     <div class="footer-col">
       <h4>Resources</h4>
-      <div class="footer-links"><a href="${base}applications.html">Applications</a><a href="${base}capabilities.html">Manufacturing &amp; OEM</a><a href="${base}buying-guide.html">Buying Guide</a><a href="${base}faq.html">FAQ</a><a href="${base}about.html">About Us</a><a href="${base}sitemap.html">Site Map</a></div>
+      <div class="footer-links"><a href="${base}applications.html">Applications</a><a href="${base}capabilities.html">Manufacturing &amp; OEM</a><a href="${base}process.html">How to Order</a><a href="${base}buying-guide.html">Buying Guide</a><a href="${base}faq.html">FAQ</a><a href="${base}about.html">About Us</a><a href="${base}sitemap.html">Site Map</a></div>
     </div>
     <div class="footer-col footer-contact">
       <h4>Contact</h4>
@@ -445,6 +448,65 @@ function buildDetails() {
   });
 }
 
+/* ORDER / PROCUREMENT PROCESS */
+function buildProcess() {
+  const steps = [
+    ['Send Inquiry', 'Submit the model numbers, estimated quantities, your country and project details through the inquiry form or any of the QR contact channels.'],
+    ['Confirm Configuration', 'The sales team confirms voltage, control options and any customization requirements, and checks engineering feasibility and lead time.'],
+    ['Receive Quotation', 'Pricing is prepared based on the confirmed models and quantities, together with packing details.'],
+    ['Confirm the Order', 'Quantities, trade terms and payment terms are agreed case by case and confirmed in writing before production starts.'],
+    ['Production', 'Machines are manufactured and checked before packing, following the confirmed configuration.'],
+    ['Export Packing', 'Equipment is packed in export cartons — product size and packing size are published on every product page for truck-pack planning.'],
+    ['Shipment', 'Shipping is arranged according to the agreed terms, with documents provided for customs clearance.'],
+    ['After-Sales Support', 'Technical support, consumables reordering and spare parts supply continue through the same contact channels.']
+  ];
+  const cards = steps.map(([t, d], i) => `
+      <div class="step-card" id="step-${i + 1}">
+        <div class="step-no">${String(i + 1).padStart(2, '0')}</div>
+        <h3>${esc(t)}</h3>
+        <p>${esc(d)}</p>
+      </div>`).join('');
+  const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>How to Order</div>
+    <h1>Order Process</h1>
+    <p>From first inquiry to after-sales support — how a QIXIN B2B order moves step by step.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="step-grid">${cards}</div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What to Prepare Before Inquiring</h2>
+      <p>A complete first message shortens the process considerably. Include the model numbers you are interested in, the estimated quantity, your country (so the correct voltage is confirmed), the type of event or installation, and your expected timeline. If you are unsure which models fit, describe the venue and the effects you want — the team will propose a configuration.</p>
+      <h2>Payment and Shipping</h2>
+      <p>Payment options, trade terms and shipping methods are confirmed during the quotation stage and agreed in writing before production. Gas cylinders and other regulated consumables follow separate transport rules, which are also confirmed at quotation.</p>
+      <h2>Reordering Consumables</h2>
+      <p>Spark powder, haze and smoke fluid, confetti paper, CO2 gas and other consumables can be reordered at any time through the <a href="consumables.html">consumables category</a> or the same contact channels — include the machine model so the correct consumables are matched.</p>
+    </div>
+    <div style="text-align:center;margin-top:44px"><a href="inquiry.html" class="btn">Start With an Inquiry</a></div>
+  </div>
+</section>`;
+  const schema = [
+    { '@context': 'https://schema.org', '@type': 'WebPage',
+      name: 'Order Process — QIXIN', url: SITE_ORIGIN + '/process.html',
+      description: 'QIXIN B2B order process: inquiry, configuration confirmation, quotation, order confirmation, production, export packing, shipment and after-sales support.' },
+    { '@context': 'https://schema.org', '@type': 'HowTo',
+      name: 'How to Order QIXIN Stage Effects Equipment',
+      description: 'The B2B ordering process for QIXIN stage effect equipment, from first inquiry to after-sales support.',
+      step: steps.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t, text: d, url: SITE_ORIGIN + '/process.html#step-' + (i + 1) })) }
+  ];
+  write('process.html', page({ title: 'Order Process', path: 'process.html', active: 'process',
+    description: 'How to order from QIXIN: inquiry, configuration confirmation, quotation, production, export packing, shipment and after-sales support for B2B buyers.',
+    keywords: 'how to order stage equipment, stage effects ordering process, B2B procurement stage effects, QIXIN order process',
+    schema, image: 'effect-03.jpg' }, content));
+}
+
 /* ABOUT */
 function buildAbout() {
   const content = `
@@ -627,7 +689,7 @@ function buildApplications() {
     mainEntity: { '@type': 'ItemList', numberOfItems: apps.length,
       itemListElement: apps.map(([id, name], i) => ({ '@type': 'ListItem', position: i + 1, name, url: SITE_ORIGIN + '/applications.html#' + id })) }
   };
-  write('applications.html', page({ title: 'Applications', path: 'applications.html', active: '',
+  write('applications.html', page({ title: 'Applications', path: 'applications.html', active: 'applications',
     description: 'QIXIN stage effects applications: spark, flame, CO2, confetti, fog and snow machines for concerts, weddings, theatres, clubs, festivals and corporate events.',
     keywords: 'stage effects applications, concert special effects, wedding cold spark, theatre haze effects, nightclub CO2 jet, festival flame projector',
     schema, image: 'effect-05.jpg' }, content));
@@ -664,6 +726,7 @@ function buildCapabilities() {
         <li>Production — manufacturing with quality checks before packing.</li>
         <li>Shipment — export packing and shipping arranged per the agreed terms.</li>
       </ul>
+      <p>Full details — including payment confirmation, packing and after-sales support — are on the <a href="process.html">order process page</a>.</p>
       <h2>Start With a Shortlist</h2>
       <p>Not sure which models fit your project? The <a href="buying-guide.html">buying guide</a> walks through venue, control and consumables planning, or simply <a href="inquiry.html">describe your show</a> and the team will propose a configuration.</p>
     </div>
@@ -673,7 +736,7 @@ function buildCapabilities() {
   const schema = { '@context': 'https://schema.org', '@type': 'WebPage',
     name: 'Manufacturing & OEM — QIXIN', url: SITE_ORIGIN + '/capabilities.html',
     description: 'QIXIN manufacturing capabilities: complete stage effect range, DMX512 control, 110V/220V options, OEM customization and export packing.' };
-  write('capabilities.html', page({ title: 'Manufacturing & OEM', path: 'capabilities.html', active: 'about',
+  write('capabilities.html', page({ title: 'Manufacturing & OEM', path: 'capabilities.html', active: 'capabilities',
     description: 'QIXIN stage effect manufacturing and OEM: 7 categories, ' + PRODUCTS.length + ' models, DMX512 control, dual voltage, OEM customization and export packing from Guangzhou.',
     keywords: 'stage effects manufacturer China, OEM stage equipment, stage effect OEM ODM, Guangzhou stage equipment factory', schema }, content));
 }
@@ -781,7 +844,7 @@ function buildGuide() {
 function buildSiteMap() {
   const rows = [
     ['Home', 'index.html'], ['Product Catalogue', 'products.html'], ['Applications', 'applications.html'],
-    ['Manufacturing & OEM', 'capabilities.html'], ['Buying Guide', 'buying-guide.html'], ['FAQ', 'faq.html'],
+    ['Manufacturing & OEM', 'capabilities.html'], ['Order Process', 'process.html'], ['Buying Guide', 'buying-guide.html'], ['FAQ', 'faq.html'],
     ['About Us', 'about.html'], ['B2B Inquiry', 'inquiry.html'], ['Contact', 'contact.html']
   ].concat(CATEGORIES.map(c => [c.name, c.id + '.html'])).concat([['HTML Site Map', 'sitemap.html']]);
   const main = rows.map((r, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td><a href="${r[1]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td></tr>`).join('');
@@ -864,7 +927,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   write('robots.txt', robot);
 
-  const urls = ['index.html', 'products.html', 'applications.html', 'capabilities.html', 'faq.html', 'buying-guide.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
+  const urls = ['index.html', 'products.html', 'applications.html', 'capabilities.html', 'process.html', 'faq.html', 'buying-guide.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
     .concat(CATEGORIES.map(c => c.id + '.html'))
     .concat(PRODUCTS.map(p => 'products/' + p.id + '.html'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -881,6 +944,7 @@ ${urls.map(u => `  <url>\n    <loc>${SITE_ORIGIN}/${u === 'index.html' ? '' : u}
     ['Product Catalogue', '/products.html', `All ${PRODUCTS.length} stage effect machines across ${CATEGORIES.length} categories with full specifications.`],
     ['Applications', '/applications.html', 'Where the equipment is used: concerts, weddings, theatres, nightclubs, festivals and corporate shows.'],
     ['Manufacturing & OEM', '/capabilities.html', 'Manufacturing base, product range, OEM customization, packing and export process.'],
+    ['How to Order', '/process.html', 'Eight-step B2B order process: inquiry, configuration, quotation, production, packing, shipment and after-sales.'],
     ['Stage Effects Buying Guide', '/buying-guide.html', 'Venue planning, effect selection, power and control planning, consumables budgeting and safety.'],
     ['FAQ', '/faq.html', 'Voltage, control, spark indoor use, consumables, OEM and ordering questions answered.'],
     ['About', '/about.html', 'Company profile of Guangzhou Qixin Stage Equipment Co., Ltd.'],
@@ -930,6 +994,7 @@ buildCategories();
 buildDetails();
 buildApplications();
 buildCapabilities();
+buildProcess();
 buildFaq();
 buildGuide();
 buildAbout();

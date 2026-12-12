@@ -47,6 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   if (searchInput) searchInput.addEventListener('input', applyFilters);
 
+  /* search term from URL (?q=) — supports site SearchAction */
+  const urlQ = new URLSearchParams(location.search).get('q');
+  if (searchInput && urlQ) {
+    searchInput.value = urlQ;
+    applyFilters();
+  }
+
   /* detail gallery thumbnails */
   const mainImg = document.getElementById('detailMainImg');
   document.querySelectorAll('.detail-thumbs img').forEach(t => {

@@ -64,7 +64,11 @@ function footer(base = "") {
     </div>
     <div class="footer-col">
       <h4>Product Range</h4>
-      <div class="footer-links">${cats}<a href="${base}products.html">All Products</a><a href="${base}sitemap.html">Site Map</a></div>
+      <div class="footer-links">${cats}<a href="${base}products.html">All Products</a></div>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <div class="footer-links"><a href="${base}applications.html">Applications</a><a href="${base}capabilities.html">Manufacturing &amp; OEM</a><a href="${base}buying-guide.html">Buying Guide</a><a href="${base}faq.html">FAQ</a><a href="${base}about.html">About Us</a><a href="${base}sitemap.html">Site Map</a></div>
     </div>
     <div class="footer-col footer-contact">
       <h4>Contact</h4>
@@ -95,6 +99,18 @@ function orgSchema() {
   };
 }
 
+function crumbSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => {
+      const li = { '@type': 'ListItem', position: i + 1, name: it.name };
+      if (it.url) li.item = SITE_ORIGIN + '/' + it.url;
+      return li;
+    })
+  };
+}
+
 function metaHead(opt) {
   const url = SITE_ORIGIN + '/' + (opt.path || '');
   const title = opt.title + ' | QIXIN Stage Effects';
@@ -106,6 +122,7 @@ function metaHead(opt) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="keywords" content="${esc(opt.keywords || 'stage effects equipment, B2B stage equipment manufacturer, China stage effects supplier')}">
@@ -226,6 +243,26 @@ function buildHome() {
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Where Effects Work</div>
+      <h2>Built for Every Stage</h2>
+      <p>QIXIN equipment supports productions of every scale — from arena tours and theatres to weddings, clubs and corporate shows.</p>
+    </div>
+    <div class="app-grid">
+      ${[['concerts', 'Concerts & Tours', 'Spark bursts, flame columns and CO2 hits synchronized to the music.'],
+         ['weddings', 'Weddings & Events', 'Indoor cold spark fountains, low fog and bubbles for first dances.'],
+         ['theatre', 'Theatres & Arts', 'Haze for light beams, low fog for scene transitions, spark cues for drama.'],
+         ['clubs', 'Nightclubs & DJ', 'CO2 jets, gas columns, foam and confetti blasters for dance floors.'],
+         ['festivals', 'Festivals & Outdoor', 'Large-format flame projectors, confetti cannons and CO2 effects.'],
+         ['corporate', 'TV & Corporate', 'Clean spark moments, streamer shots and haze for launches and awards.']]
+        .map(([id, name, desc]) => `<a class="app-card" href="applications.html#${id}"><h3>${esc(name)}</h3><p>${esc(desc)}</p><span class="cat-link">See Use Cases →</span></a>`).join('')}
+    </div>
+    <div style="text-align:center;margin-top:36px"><a href="applications.html" class="btn btn-outline">Explore Applications</a></div>
+  </div>
+</section>
+
 <section class="cta-band">
   <div class="cta-inner">
     <div class="section-kicker">B2B Inquiries Welcome</div>
@@ -235,18 +272,30 @@ function buildHome() {
   </div>
 </section>`;
 
-  const schema = {
-    '@context': 'https://schema.org', '@type': 'WebPage',
-    name: 'QIXIN Stage Effects — Stage Special Effects Equipment Manufacturer',
-    description: SITE.description, url: SITE_ORIGIN + '/',
-    isPartOf: { '@type': 'WebSite', name: 'QIXIN Stage Effects', url: SITE_ORIGIN + '/' },
-    mainEntity: {
-      '@type': 'ItemList', numberOfItems: CATEGORIES.length,
-      itemListElement: CATEGORIES.map((c, i) => ({
-        '@type': 'ListItem', position: i + 1, name: c.name, url: SITE_ORIGIN + '/' + c.id + '.html'
-      }))
+  const schema = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage',
+      name: 'QIXIN Stage Effects — Stage Special Effects Equipment Manufacturer',
+      description: SITE.description, url: SITE_ORIGIN + '/',
+      isPartOf: { '@type': 'WebSite', name: 'QIXIN Stage Effects', url: SITE_ORIGIN + '/' },
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: CATEGORIES.length,
+        itemListElement: CATEGORIES.map((c, i) => ({
+          '@type': 'ListItem', position: i + 1, name: c.name, url: SITE_ORIGIN + '/' + c.id + '.html'
+        }))
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebSite',
+      name: 'QIXIN Stage Effects', url: SITE_ORIGIN + '/',
+      publisher: { '@type': 'Organization', name: SITE.company },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: SITE_ORIGIN + '/products.html?q={search_term_string}' },
+        'query-input': 'required name=search_term_string'
+      }
     }
-  };
+  ];
   write('index.html', page({ title: 'Stage Special Effects Equipment Manufacturer', path: '', active: 'home', schema,
     keywords: 'stage effects manufacturer, cold spark machine, flame projector, CO2 jet, confetti machine, fog machine, China stage equipment' }, content));
 }
@@ -302,13 +351,20 @@ function buildCategories() {
     <div style="text-align:center;margin-top:38px"><a href="products.html" class="btn btn-outline">View All Products</a></div>
   </div>
 </section>`;
-    const schema = {
-      '@context': 'https://schema.org', '@type': 'CollectionPage',
-      name: c.name + ' — QIXIN', url: SITE_ORIGIN + '/' + c.id + '.html',
-      description: c.desc,
-      mainEntity: { '@type': 'ItemList', numberOfItems: list.length,
-        itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.model + ' ' + p.name, url: SITE_ORIGIN + '/products/' + p.id + '.html' })) }
-    };
+    const schema = [
+      {
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: c.name + ' — QIXIN', url: SITE_ORIGIN + '/' + c.id + '.html',
+        description: c.desc,
+        mainEntity: { '@type': 'ItemList', numberOfItems: list.length,
+          itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.model + ' ' + p.name, url: SITE_ORIGIN + '/products/' + p.id + '.html' })) }
+      },
+      crumbSchema([
+        { name: 'Home', url: '' },
+        { name: 'Products', url: 'products.html' },
+        { name: c.name }
+      ])
+    ];
     write(c.id + '.html', page({ title: c.name, path: c.id + '.html', active: 'products', schema,
       description: c.desc + ' Explore ' + list.length + ' QIXIN models with full specifications.',
       keywords: c.name + ', ' + c.cn + ', QIXIN, ' + list.map(p => p.model).join(', '),
@@ -364,17 +420,25 @@ function buildDetails() {
     </div>` : ''}
   </div>
 </section>`;
-    const schema = {
-      '@context': 'https://schema.org', '@type': 'Product',
-      name: p.model + ' ' + p.name, model: p.model,
-      description: p.tag,
-      category: c.name,
-      image: SITE_ORIGIN + '/assets/images/products/' + p.image,
-      url: SITE_ORIGIN + '/products/' + p.id + '.html',
-      brand: { '@type': 'Brand', name: 'QIXIN' },
-      manufacturer: { '@type': 'Organization', name: SITE.company },
-      additionalProperty: p.specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value }))
-    };
+    const schema = [
+      {
+        '@context': 'https://schema.org', '@type': 'Product',
+        name: p.model + ' ' + p.name, model: p.model, sku: p.model,
+        description: p.tag,
+        category: c.name,
+        image: SITE_ORIGIN + '/assets/images/products/' + p.image,
+        url: SITE_ORIGIN + '/products/' + p.id + '.html',
+        brand: { '@type': 'Brand', name: 'QIXIN' },
+        manufacturer: { '@type': 'Organization', name: SITE.company },
+        additionalProperty: p.specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value }))
+      },
+      crumbSchema([
+        { name: 'Home', url: '' },
+        { name: 'Products', url: 'products.html' },
+        { name: c.name, url: c.id + '.html' },
+        { name: p.model }
+      ])
+    ];
     write('products/' + p.id + '.html', page({ title: p.model + ' ' + p.name, path: 'products/' + p.id + '.html', active: 'products', schema, base: B,
       description: p.model + ' ' + p.name + ' — ' + p.tag + ' Full specifications and B2B inquiry.',
       keywords: p.model + ', ' + p.name + ', ' + c.name + ', QIXIN stage effects', image: p.image }, content));
@@ -515,11 +579,210 @@ ${qrChannels()}
     keywords: 'stage equipment quotation, B2B inquiry, QIXIN stage effects quote' }, content));
 }
 
+/* APPLICATIONS */
+function buildApplications() {
+  const apps = [
+    ['concerts', 'Concerts & Tours', 'High-impact moments for arena and club stages — spark bursts, flame columns, CO2 hits and confetti drops synchronized to the music.', ['spark', 'flame', 'co2', 'confetti']],
+    ['weddings', 'Weddings & Private Events', 'Indoor-safe cold spark fountains for first dances and grand entrances, with low fog and bubbles for atmosphere.', ['spark', 'fog', 'bubble']],
+    ['theatre', 'Theatres & Performing Arts', 'Haze for light beams, low fog for scene transitions and controlled spark effects for dramatic cues.', ['fog', 'spark', 'flame']],
+    ['clubs', 'Nightclubs & DJ Shows', 'CO2 jets, gas columns, foam and confetti blasters that keep dance floors active all night.', ['co2', 'bubble', 'confetti']],
+    ['festivals', 'Festivals & Outdoor Shows', 'Large-format flame projectors, confetti cannons and CO2 effects for open-air stages and crowd moments.', ['flame', 'confetti', 'co2']],
+    ['corporate', 'TV, Corporate & Launches', 'Clean spark moments, streamer shots and haze for television sets, product launches and award ceremonies.', ['spark', 'confetti', 'fog']]
+  ];
+  const cards = apps.map(([id, name, desc, cats]) => `
+      <div class="app-card" id="${id}">
+        <h3>${esc(name)}</h3>
+        <p>${esc(desc)}</p>
+        <div class="app-links">${cats.map(cid => `<a href="${catById(cid).id}.html">${esc(catById(cid).name)}</a>`).join('')}</div>
+      </div>`).join('');
+  const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Applications</div>
+    <h1>Applications</h1>
+    <p>Where QIXIN stage effects are used — matched to the venue, the moment and the audience.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="app-grid">${cards}</div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Planning an Effect Program</h2>
+      <p>Most productions combine three effect layers: an ignition moment that draws attention (spark or flame), an atmospheric layer that shapes light and mood (haze or low fog), and a celebratory finale (confetti, CO2 or snow). Choosing one machine per layer keeps the setup compact while covering every cue in the show.</p>
+      <p>Indoor venues need special attention to ceiling height, ventilation and fire-safety rules — which is why cold spark fountains and water-based low fog are the most requested indoor effects. Outdoor venues generally allow larger flame heights, confetti cannons and CO2 plumes, subject to local regulations and audience distances.</p>
+      <p>All DMX-compatible QIXIN machines can share a single control console, so effect cues stay synchronized with lighting and music. For smaller events, remote-controlled models allow manual triggering without a console.</p>
+      <h2>Build Your Package</h2>
+      <p>Browse the categories above to shortlist models for your venue type, then send the model list through the <a href="inquiry.html">inquiry form</a>. The sales team will confirm compatibility, voltage and configuration for your project.</p>
+    </div>
+  </div>
+</section>`;
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: 'Stage Effect Applications — QIXIN', url: SITE_ORIGIN + '/applications.html',
+    description: 'Where QIXIN stage effects are used: concerts, weddings, theatres, nightclubs, festivals and corporate shows.',
+    mainEntity: { '@type': 'ItemList', numberOfItems: apps.length,
+      itemListElement: apps.map(([id, name], i) => ({ '@type': 'ListItem', position: i + 1, name, url: SITE_ORIGIN + '/applications.html#' + id })) }
+  };
+  write('applications.html', page({ title: 'Applications', path: 'applications.html', active: '',
+    description: 'QIXIN stage effects applications: spark, flame, CO2, confetti, fog and snow machines for concerts, weddings, theatres, clubs, festivals and corporate events.',
+    keywords: 'stage effects applications, concert special effects, wedding cold spark, theatre haze effects, nightclub CO2 jet, festival flame projector',
+    schema, image: 'effect-05.jpg' }, content));
+}
+
+/* CAPABILITIES / MANUFACTURING & OEM */
+function buildCapabilities() {
+  const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Manufacturing &amp; OEM</div>
+    <h1>Manufacturing &amp; OEM</h1>
+    <p>How QIXIN designs, builds and supports its stage effect equipment.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>Manufacturing Base</h2>
+      <p>QIXIN (Guangzhou Qixin Stage Equipment Co., Ltd.) manufactures stage special effects equipment in Guangzhou, China — one of the world's largest production hubs for professional entertainment technology. The product range is developed around the daily needs of rental companies, venues, event agencies and show designers.</p>
+      <h2>Complete Product Range</h2>
+      <p>The catalogue covers ${CATEGORIES.length} effect categories and ${PRODUCTS.length} models: spark machines, flame projectors, CO2 jets and guns, confetti machines, fog and haze systems, bubble and snow machines, plus the consumables and accessories that keep those systems running.</p>
+      <h3>Engineering and Control</h3>
+      <p>Machines are engineered for professional touring and installation use. Control options across the range include DMX512, wireless remote, electric control and manual operation. Most models are available in AC110V or AC220V so equipment can be configured for the destination market.</p>
+      <h2>OEM &amp; Customization</h2>
+      <p>Customization — such as branding, housing color, voltage configuration, control options and effect parameters — is discussed case by case. Send the target models and your requirements through the <a href="inquiry.html">inquiry form</a>; engineering feasibility and lead time are confirmed before quotation.</p>
+      <h2>Packing &amp; Export</h2>
+      <p>Every product page publishes both product size and packing size, so integrators can plan truck packs and storage in advance. Machines are packed in export cartons; shipping options and trade terms are confirmed with the sales team during the inquiry process.</p>
+      <h2>How an Order Works</h2>
+      <ul>
+        <li>Inquiry — send model numbers, quantities, country (for voltage) and project details.</li>
+        <li>Specification — the team confirms configuration, customization options and timeline.</li>
+        <li>Quotation — pricing based on confirmed models and quantities.</li>
+        <li>Production — manufacturing with quality checks before packing.</li>
+        <li>Shipment — export packing and shipping arranged per the agreed terms.</li>
+      </ul>
+      <h2>Start With a Shortlist</h2>
+      <p>Not sure which models fit your project? The <a href="buying-guide.html">buying guide</a> walks through venue, control and consumables planning, or simply <a href="inquiry.html">describe your show</a> and the team will propose a configuration.</p>
+    </div>
+    <div style="text-align:center;margin-top:44px"><a href="inquiry.html" class="btn">Discuss Your Requirements</a></div>
+  </div>
+</section>`;
+  const schema = { '@context': 'https://schema.org', '@type': 'WebPage',
+    name: 'Manufacturing & OEM — QIXIN', url: SITE_ORIGIN + '/capabilities.html',
+    description: 'QIXIN manufacturing capabilities: complete stage effect range, DMX512 control, 110V/220V options, OEM customization and export packing.' };
+  write('capabilities.html', page({ title: 'Manufacturing & OEM', path: 'capabilities.html', active: 'about',
+    description: 'QIXIN stage effect manufacturing and OEM: 7 categories, ' + PRODUCTS.length + ' models, DMX512 control, dual voltage, OEM customization and export packing from Guangzhou.',
+    keywords: 'stage effects manufacturer China, OEM stage equipment, stage effect OEM ODM, Guangzhou stage equipment factory', schema }, content));
+}
+
+/* FAQ */
+function buildFaq() {
+  const faqs = [
+    ['What power supply do QIXIN machines use?',
+     'Most models are available in AC110V or AC220V at 50/60 Hz. The exact voltage options are listed in each product page specification table — state your country when inquiring so the correct configuration is confirmed.'],
+    ['How are the machines controlled?',
+     'Depending on the model: DMX512, wireless remote, electric control or manual operation. Product pages list the DMX channel count where applicable, and remote-controlled models can be triggered without a console.'],
+    ['What spray or throw heights can I expect?',
+     'Heights vary by model — spark machines typically reach 1.5 to 5 m, flame projectors from 1 m up to 10 m, and CO2 jets several meters. Exact figures for each machine are published in its specification table.'],
+    ['Which consumables do the machines need?',
+     'Spark machines use spark powder; haze and smoke machines use fluid; confetti machines use paper and streamers; CO2 effects require CO2 gas; dry ice machines use dry ice; foam machines use foam fluid. The Consumables & Accessories category lists fluids, papers, cylinders, cables and rigging accessories.'],
+    ['Are cold spark machines suitable for indoor events?',
+     'Cold spark machines produce low-temperature sparks and are widely used indoors at weddings, launches and theatre shows. They must still be operated according to the manual, venue safety rules and local regulations — always run a test before the performance.'],
+    ['Can different effect machines run together?',
+     'Yes — DMX-compatible machines can be connected to one DMX console and fired in synchronized scenes with lighting cues. For simple setups, remote-controlled models can be triggered manually.'],
+    ['Do you offer OEM or customization?',
+     'Yes — customization such as branding, housing color, voltage configuration and control options is discussed case by case. Send your requirements through the inquiry form and feasibility plus lead time will be confirmed before quotation.'],
+    ['Do you work with international buyers?',
+     'Yes — this English catalogue is prepared for international B2B buyers. Shipping options and trade terms are confirmed with the sales team during the inquiry process.'],
+    ['What should my inquiry include?',
+     'Model numbers, estimated quantities, your country (for voltage configuration), the event or installation type, and your expected timeline. That is enough for the team to reply with model options and pricing.'],
+    ['How is the equipment packed?',
+     'Every product page lists product size and packing size. Machines ship in export cartons; gas cylinders and other regulated consumables follow separate transport rules confirmed at quotation.']
+  ];
+  const list = faqs.map(([q, a]) => `<div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('');
+  const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>FAQ</div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Practical answers about voltage, control, consumables, customization and ordering.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="faq-list">${list}</div>
+    <div class="section-head" style="margin-top:56px"><div class="section-kicker">Next Step</div><h2>Planning a Purchase?</h2><p>The buying guide walks through venue, power and consumables planning — or send your model list directly.</p></div>
+    <div style="text-align:center;display:flex;justify-content:center;gap:14px;flex-wrap:wrap"><a href="buying-guide.html" class="btn btn-outline">Read the Buying Guide</a><a href="inquiry.html" class="btn">Send an Inquiry</a></div>
+  </div>
+</section>`;
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    name: 'QIXIN Stage Effects FAQ', url: SITE_ORIGIN + '/faq.html',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  };
+  write('faq.html', page({ title: 'FAQ', path: 'faq.html', active: '',
+    description: 'QIXIN stage effects FAQ: voltage options, DMX control, spark machine indoor use, consumables, OEM customization and international B2B ordering.',
+    keywords: 'stage effects FAQ, cold spark machine FAQ, stage equipment voltage, DMX512 stage effects, stage effect consumables', schema }, content));
+}
+
+/* BUYING GUIDE */
+function buildGuide() {
+  const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Buying Guide</div>
+    <h1>Stage Effects Buying Guide</h1>
+    <p>A practical framework for selecting, powering and controlling stage effect equipment.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>Start From the Venue</h2>
+      <p>The venue decides most of the specification. Indoor spaces set the limits: ceiling height determines usable spark and flame effects, ventilation determines how much haze or smoke is comfortable, and the power supply determines how many machines can run at once. Outdoor venues open up larger flame projectors, confetti cannons and CO2 plumes, but introduce wind and audience-distance considerations.</p>
+      <h3>Indoor Checklist</h3>
+      <p>Measure ceiling height at the effect position, confirm the power circuits (voltage and breaker capacity), check the ventilation or HVAC setup, and review the venue's fire-safety rules before shortlisting machines. Cold spark fountains and water-based low fog are the most common indoor choices because of their controlled output.</p>
+      <h3>Outdoor Checklist</h3>
+      <p>Confirm weather exposure, gas supply for CO2 or flame effects, safe distances between effects and the audience, and local regulations for open-flame effects. Flame heights from 1 m to 10 m across the QIXIN range allow scaling from private events to festival stages.</p>
+      <h2>Match Effects to Show Moments</h2>
+      <p>Structure the package around the cues in your show rather than around individual machines:</p>
+      <ul>
+        <li>Entrances and reveals — cold spark fountains for a controlled, photogenic moment.</li>
+        <li>Music drops and accents — CO2 jets and gas columns for impact and reach.</li>
+        <li>Atmosphere and lighting — haze or low fog so beams and profiles read on camera.</li>
+        <li>Romance and theme — bubbles, smoke bubbles or snow for weddings and seasonal shows.</li>
+        <li>Finale — confetti blasters, streamer launchers and flame projectors together.</li>
+      </ul>
+      <h2>Plan Power and Control</h2>
+      <p>Add up the rated power of every machine to size the power distribution, and confirm whether the venue provides 110V or 220V — most QIXIN models are available in both. On the control side, count DMX channels per unit and reserve console capacity; if no console is available, choose models with wireless remote or electric control.</p>
+      <h2>Budget the Consumables</h2>
+      <p>Effects equipment is only half of the running cost. Spark powder, haze and smoke fluid, confetti paper and streamers, CO2 gas and foam fluid are consumed per show. Estimate usage per performance, add a spare margin, and review the <a href="consumables.html">consumables category</a> so the order covers everything the machines need.</p>
+      <h2>Check Safety and Compliance</h2>
+      <p>Operate every machine according to its manual, train the operators who will fire the cues, obtain venue approval for indoor effects, and follow local fire regulations. Running a full test before each show is standard practice for professional productions.</p>
+      <h2>Shortlist and Inquire</h2>
+      <p>Use the catalogue filters to shortlist models by category, open each product page for the full specification table, then send the model list, quantities and country through the <a href="inquiry.html">inquiry form</a> — the team will confirm configuration, voltage and pricing.</p>
+    </div>
+    <div style="text-align:center;margin-top:44px"><a href="products.html" class="btn">Browse the Catalogue</a></div>
+  </div>
+</section>`;
+  const schema = { '@context': 'https://schema.org', '@type': 'WebPage',
+    name: 'Stage Effects Buying Guide — QIXIN', url: SITE_ORIGIN + '/buying-guide.html',
+    description: 'How to choose stage effects equipment: venue planning, effect-to-moment mapping, power and DMX control planning, consumables budgeting and safety compliance.' };
+  write('buying-guide.html', page({ title: 'Stage Effects Buying Guide', path: 'buying-guide.html', active: '',
+    description: 'Stage effects buying guide: how to choose spark, flame, CO2, confetti and fog equipment by venue, power supply, control system and consumables.',
+    keywords: 'stage effects buying guide, how to choose stage effects, stage effect equipment selection, cold spark buying guide, DMX stage effects planning',
+    schema, image: 'effect-09.jpg' }, content));
+}
+
 /* SITEMAP HTML */
 function buildSiteMap() {
   const rows = [
-    ['Home', 'index.html'], ['Product Catalogue', 'products.html'], ['About Us', 'about.html'],
-    ['B2B Inquiry', 'inquiry.html'], ['Contact', 'contact.html']
+    ['Home', 'index.html'], ['Product Catalogue', 'products.html'], ['Applications', 'applications.html'],
+    ['Manufacturing & OEM', 'capabilities.html'], ['Buying Guide', 'buying-guide.html'], ['FAQ', 'faq.html'],
+    ['About Us', 'about.html'], ['B2B Inquiry', 'inquiry.html'], ['Contact', 'contact.html']
   ].concat(CATEGORIES.map(c => [c.name, c.id + '.html'])).concat([['HTML Site Map', 'sitemap.html']]);
   const main = rows.map((r, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td><a href="${r[1]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td></tr>`).join('');
   const prodRows = PRODUCTS.map((p, i) => `<tr><td>${i + 1}</td><td><a href="products/${p.id}.html">${esc(p.model)} ${esc(p.name)}</a></td><td>${esc(catById(p.cat).name)}</td></tr>`).join('');
@@ -578,8 +841,10 @@ ${footer()}
   write('404.html', html);
 }
 
-/* ROBOTS + XML SITEMAP */
+/* ROBOTS + XML SITEMAP + LLM DISCOVERY FILES */
 function buildRobotsAndXml() {
+  const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'anthropic-ai', 'PerplexityBot',
+    'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bytespider', 'meta-externalagent', 'Amazonbot', 'CCBot'];
   const robot = `# QIXIN Stage Effects — robots.txt
 User-agent: *
 Allow: /
@@ -593,12 +858,13 @@ User-agent: Googlebot
 Allow: /
 Allow: /assets/
 
+${aiBots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}
 Host: ${SITE_ORIGIN}
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   write('robots.txt', robot);
 
-  const urls = ['index.html', 'products.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
+  const urls = ['index.html', 'products.html', 'applications.html', 'capabilities.html', 'faq.html', 'buying-guide.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
     .concat(CATEGORIES.map(c => c.id + '.html'))
     .concat(PRODUCTS.map(p => 'products/' + p.id + '.html'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -607,6 +873,54 @@ ${urls.map(u => `  <url>\n    <loc>${SITE_ORIGIN}/${u === 'index.html' ? '' : u}
 </urlset>
 `;
   write('sitemap.xml', xml);
+
+  /* llms.txt — concise site map for AI answer engines */
+  const O = SITE_ORIGIN;
+  const core = [
+    ['Home', '/', SITE.description],
+    ['Product Catalogue', '/products.html', `All ${PRODUCTS.length} stage effect machines across ${CATEGORIES.length} categories with full specifications.`],
+    ['Applications', '/applications.html', 'Where the equipment is used: concerts, weddings, theatres, nightclubs, festivals and corporate shows.'],
+    ['Manufacturing & OEM', '/capabilities.html', 'Manufacturing base, product range, OEM customization, packing and export process.'],
+    ['Stage Effects Buying Guide', '/buying-guide.html', 'Venue planning, effect selection, power and control planning, consumables budgeting and safety.'],
+    ['FAQ', '/faq.html', 'Voltage, control, spark indoor use, consumables, OEM and ordering questions answered.'],
+    ['About', '/about.html', 'Company profile of Guangzhou Qixin Stage Equipment Co., Ltd.'],
+    ['Inquiry', '/inquiry.html', 'B2B inquiry form plus WeChat, WhatsApp, LINE, Messenger and KAKAO channels.'],
+    ['Contact', '/contact.html', 'Contact channels for product inquiries and technical support.']
+  ];
+  const llms = [
+    `# ${SITE.brand} Stage Effects`, '',
+    `> ${SITE.company} (${SITE.brand}) manufactures stage special effects equipment — spark machines, flame projectors, CO2 jets, confetti machines, fog and haze machines, bubble and snow machines, and stage consumables — for live events, theatres, venues and installations worldwide.`, '',
+    '## Pages', '',
+    ...core.map(([n, p, d]) => `- [${n}](${O}${p}): ${d}`), '',
+    '## Product Categories', '',
+    ...CATEGORIES.map(c => `- [${c.name}](${O}/${c.id}.html): ${c.desc} ${productsByCat(c.id).length} models.`), '',
+    '## Products', '',
+    ...PRODUCTS.map(p => `- [${p.model} ${p.name}](${O}/products/${p.id}.html): ${p.tag} (Category: ${catById(p.cat).name})`), ''
+  ].join('\n');
+  write('llms.txt', llms);
+
+  /* llms-full.txt — extended version with per-product specifications */
+  const full = [
+    `# ${SITE.brand} Stage Effects — Full Product Reference`, '',
+    `> ${SITE.company} (${SITE.brand}), Guangzhou, China. Stage special effects equipment manufacturer for B2B buyers.`, '',
+    '## Categories', '',
+    ...CATEGORIES.map(c => `- ${c.name} (${c.cn}): ${c.desc}`), '',
+    '## Products', ''
+  ].join('\n');
+  const fullBody = PRODUCTS.map(p => {
+    const c = catById(p.cat);
+    return [
+      `### ${p.model} — ${p.name}`,
+      `- Category: ${c.name}`,
+      `- Page: ${O}/products/${p.id}.html`,
+      `- Summary: ${p.tag}`,
+      '- Features:',
+      ...p.features.map(f => `  - ${f}`),
+      '- Specifications:',
+      ...p.specs.map(s => `  - ${s.label}: ${s.value}`), ''
+    ].join('\n');
+  }).join('\n');
+  write('llms-full.txt', full + '\n' + fullBody);
 }
 
 /* ---------- run ---------- */
@@ -614,10 +928,14 @@ buildHome();
 buildProducts();
 buildCategories();
 buildDetails();
+buildApplications();
+buildCapabilities();
+buildFaq();
+buildGuide();
 buildAbout();
 buildContact();
 buildInquiry();
 buildSiteMap();
 build404();
 buildRobotsAndXml();
-console.log('Built:', PRODUCTS.length, 'product pages +', CATEGORIES.length, 'category pages + core pages');
+console.log('Built:', PRODUCTS.length, 'product pages +', CATEGORIES.length, 'category pages + core pages + applications/capabilities/faq/guide');

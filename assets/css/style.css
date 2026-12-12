@@ -217,9 +217,26 @@ section{padding:96px 0}
 .contact-card h3{font-size:17px;margin-bottom:8px}
 .contact-card p{color:var(--muted);font-size:12px;margin:0}
 
+/* ---------- application cards ---------- */
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app-card{background:var(--panel);border:1px solid var(--line-soft);padding:32px 24px;text-align:center;transition:.25s;display:block}
+.app-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.app-card h3{font-size:18px;font-weight:800;color:var(--white);margin-bottom:10px}
+.app-card p{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 14px}
+.app-links{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin-top:4px}
+.app-links a{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--accent);border-bottom:1px solid transparent}
+.app-links a:hover{border-bottom-color:var(--accent)}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:880px;margin:0 auto}
+.faq-item{background:var(--panel);border:1px solid var(--line-soft);padding:24px 30px;margin-bottom:14px}
+.faq-item h3{font-size:16px;font-weight:800;color:var(--white);margin-bottom:10px;text-indent:2em}
+.faq-item p{color:#c3ccc3;margin:0;text-indent:2em}
+.faq-item a{color:var(--accent)}
+
 /* ---------- footer ---------- */
 .site-footer{background:#080a09;border-top:1px solid var(--line-soft);padding:44px 0 0}
-.footer-grid{max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.15fr 1.35fr .8fr;gap:40px;align-items:start}
+.footer-grid{max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.25fr .95fr .75fr;gap:36px;align-items:start}
 .footer-brand p{color:var(--muted);font-size:12px;line-height:1.8;margin:16px 0 0}
 .footer-col h4{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:18px}
 .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
@@ -258,6 +275,7 @@ section{padding:96px 0}
 /* ---------- responsive ---------- */
 @media(max-width:1080px){
   .cat-grid,.product-grid{grid-template-columns:repeat(3,1fr)}
+  .app-grid{grid-template-columns:repeat(3,1fr)}
   .nav{gap:18px}
 }
 @media(max-width:860px){
@@ -274,11 +292,13 @@ section{padding:96px 0}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-contact{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr}
+  .app-grid{grid-template-columns:1fr 1fr}
   .qr-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
   section{padding:66px 0}
   .cat-grid,.product-grid{grid-template-columns:1fr}
+  .app-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .hero h1{font-size:46px}

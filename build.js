@@ -43,11 +43,11 @@ function header(active, base = "") {
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
     <nav class="nav" id="mainNav">
       ${link('index.html', 'Home', 'home')}
+      ${link('about.html', 'About', 'about')}
       ${link('products.html', 'Products', 'products')}
       ${link('applications.html', 'Applications', 'applications')}
       ${link('capabilities.html', 'Manufacturing &amp; OEM', 'capabilities')}
       ${link('process.html', 'How to Order', 'process')}
-      ${link('about.html', 'About', 'about')}
       ${link('inquiry.html', 'Inquiry', 'inquiry')}
       ${link('contact.html', 'Contact', 'contact')}
       <a href="${base}inquiry.html" class="nav-cta">Get a Quote</a>
@@ -571,6 +571,35 @@ function qrChannels(base = '') {
 </section>`;
 }
 
+/* ---------- social platform links ---------- */
+function socialLinks() {
+  const platforms = [
+    ['WhatsApp', 'https://www.whatsapp.com/'],
+    ['WeChat', 'https://www.wechat.com/'],
+    ['LINE', 'https://line.me/'],
+    ['Messenger', 'https://www.messenger.com/'],
+    ['KakaoTalk', 'https://www.kakao.com/'],
+    ['Facebook', 'https://www.facebook.com/'],
+    ['Instagram', 'https://www.instagram.com/'],
+    ['YouTube', 'https://www.youtube.com/'],
+    ['TikTok', 'https://www.tiktok.com/'],
+    ['X', 'https://x.com/']
+  ];
+  return `
+<section>
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:34px">
+      <div class="section-kicker">Global Platforms</div>
+      <h2>Find Us on Social Platforms</h2>
+      <p>QIXIN is active on the major global messaging and social platforms. Pick the one you use most and start the conversation there.</p>
+    </div>
+    <div class="social-links">
+      ${platforms.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}
+    </div>
+  </div>
+</section>`;
+}
+
 /* CONTACT — details intentionally blank until supplied */
 function buildContact() {
   const cards = `
@@ -609,9 +638,10 @@ function buildInquiry() {
   </div>
 </section>
 ${qrChannels()}
+${socialLinks()}
 <section class="alt">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:28px"><div class="section-kicker">Or Use the Form</div><h2>Send a Written Inquiry</h2><p>Prefer email? Prepare a structured inquiry below and copy it to your chosen channel.</p></div>
+    <div class="section-head" style="margin-bottom:28px"><h2>Send a Written Inquiry</h2><p>Prefer email? Prepare a structured inquiry below and copy it to your chosen channel.</p></div>
     <form class="form-wrap" id="inquiryForm">
       <div class="form-row">
         <div class="field"><label for="inqName">Your Name *</label><input id="inqName" name="name" required placeholder="Full name"></div>

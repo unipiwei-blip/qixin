@@ -242,6 +242,11 @@ section{padding:96px 0}
 .faq-item p{color:#c3ccc3;margin:0;text-indent:2em}
 .faq-item a{color:var(--accent)}
 
+/* ---------- social platform links ---------- */
+.social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;max-width:920px;margin:0 auto}
+.social-links a{border:1px solid var(--line-soft);color:var(--txt);padding:12px 26px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.social-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
 /* ---------- footer ---------- */
 .site-footer{background:#080a09;border-top:1px solid var(--line-soft);padding:44px 0 0}
 .footer-grid{max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.25fr .95fr .75fr;gap:36px;align-items:start}

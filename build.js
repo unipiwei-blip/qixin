@@ -201,7 +201,7 @@ function buildHome() {
 
   const content = `
 <section class="hero">
-  <img class="hero-bg" src="assets/images/products/effect-02.jpg" alt="Cold spark effects on stage">
+  <img class="hero-bg" src="assets/images/products/hero-bg.jpg" alt="Stage spark effects at a live concert" fetchpriority="high">
   <div class="wrap hero-inner">
     <span class="eyebrow">Guangzhou Qixin Stage Equipment Co., Ltd.</span>
     <h1>Stage Effects<em>Built to Perform</em></h1>
@@ -300,7 +300,8 @@ function buildHome() {
     }
   ];
   write('index.html', page({ title: 'Stage Special Effects Equipment Manufacturer', path: '', active: 'home', schema,
-    keywords: 'stage effects manufacturer, cold spark machine, flame projector, CO2 jet, confetti machine, fog machine, China stage equipment' }, content));
+    keywords: 'stage effects manufacturer, cold spark machine, flame projector, CO2 jet, confetti machine, fog machine, China stage equipment',
+    image: 'hero-bg.jpg' }, content));
 }
 
 /* PRODUCTS */

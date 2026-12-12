@@ -48,7 +48,7 @@ function header(active, base = "") {
       ${link('applications.html', 'Applications', 'applications')}
       ${link('capabilities.html', 'Manufacturing &amp; OEM', 'capabilities')}
       ${link('process.html', 'How to Order', 'process')}
-      ${link('inquiry.html', 'Inquiry', 'inquiry')}
+      ${link('news.html', 'News', 'news')}
       ${link('contact.html', 'Contact', 'contact')}
       <a href="${base}inquiry.html" class="nav-cta">Get a Quote</a>
     </nav>
@@ -71,7 +71,7 @@ function footer(base = "") {
     </div>
     <div class="footer-col">
       <h4>Resources</h4>
-      <div class="footer-links"><a href="${base}applications.html">Applications</a><a href="${base}capabilities.html">Manufacturing &amp; OEM</a><a href="${base}process.html">How to Order</a><a href="${base}buying-guide.html">Buying Guide</a><a href="${base}faq.html">FAQ</a><a href="${base}about.html">About Us</a><a href="${base}sitemap.html">Site Map</a></div>
+      <div class="footer-links"><a href="${base}applications.html">Applications</a><a href="${base}capabilities.html">Manufacturing &amp; OEM</a><a href="${base}process.html">How to Order</a><a href="${base}news.html">News &amp; Guides</a><a href="${base}buying-guide.html">Buying Guide</a><a href="${base}faq.html">FAQ</a><a href="${base}about.html">About Us</a><a href="${base}sitemap.html">Site Map</a></div>
     </div>
     <div class="footer-col footer-contact">
       <h4>Contact</h4>
@@ -452,7 +452,7 @@ function buildDetails() {
 /* ORDER / PROCUREMENT PROCESS */
 function buildProcess() {
   const steps = [
-    ['Send Inquiry', 'Submit the model numbers, estimated quantities, your country and project details through the inquiry form or any of the QR contact channels.'],
+    ['Send Inquiry', 'Submit the model numbers, estimated quantities, your country and project details through the quote request page or any of the QR contact channels.'],
     ['Confirm Configuration', 'The sales team confirms voltage, control options and any customization requirements, and checks engineering feasibility and lead time.'],
     ['Receive Quotation', 'Pricing is prepared based on the confirmed models and quantities, together with packing details.'],
     ['Confirm the Order', 'Quantities, trade terms and payment terms are agreed case by case and confirmed in writing before production starts.'],
@@ -627,49 +627,265 @@ ${qrChannels()}`.replace('<div class="wrap">', '<div class="wrap">');
     keywords: 'contact QIXIN stage effects, stage equipment inquiry' }, content));
 }
 
-/* INQUIRY */
+/* INQUIRY — quote request via channels, no web form */
 function buildInquiry() {
-  const opts = PRODUCTS.map(p => `<option value="${esc(p.model + ' — ' + p.name)}">${esc(p.model)} — ${esc(p.name)}</option>`).join('');
   const content = `
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Inquiry</div>
-    <h1>B2B Inquiry</h1>
-    <p>Tell us what you need. We will respond with model options, specifications and pricing.</p>
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Get a Quote</div>
+    <h1>Get a Quote</h1>
+    <p>Three steps: scan a channel, send your models and quantities, receive a quotation.</p>
   </div>
 </section>
 ${qrChannels()}
 ${socialLinks()}
 <section class="alt">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:28px"><h2>Send a Written Inquiry</h2><p>Prefer email? Prepare a structured inquiry below and copy it to your chosen channel.</p></div>
-    <form class="form-wrap" id="inquiryForm">
-      <div class="form-row">
-        <div class="field"><label for="inqName">Your Name *</label><input id="inqName" name="name" required placeholder="Full name"></div>
-        <div class="field"><label for="inqCompany">Company *</label><input id="inqCompany" name="company" required placeholder="Company name"></div>
-      </div>
-      <div class="form-row">
-        <div class="field"><label for="inqEmail">Email *</label><input id="inqEmail" name="email" type="email" required placeholder="name@company.com"></div>
-        <div class="field"><label for="inqCountry">Country / Region</label><input id="inqCountry" name="country" placeholder="Country"></div>
-      </div>
-      <div class="form-row">
-        <div class="field"><label for="inqProduct">Product of Interest</label><select id="inqProduct" name="product"><option value="">— Select a model —</option>${opts}</select></div>
-        <div class="field"><label for="inqQty">Estimated Quantity</label><input id="inqQty" name="quantity" placeholder="e.g. 10 units"></div>
-      </div>
-      <div class="field"><label for="inqMessage">Project Details / Message *</label><textarea id="inqMessage" name="message" required placeholder="Describe your event, venue size, control requirements or any customization needed."></textarea></div>
-      <button type="submit" class="btn btn-block">Prepare Inquiry</button>
-      <p class="form-note">Your inquiry is formatted below so it can be copied and sent to our sales team.</p>
-      <div class="inquiry-result" id="inquiryResult">
-        <h3>Inquiry Ready</h3>
-        <pre id="inquiryOutput"></pre>
-        <button type="button" class="btn btn-sm" id="copyInquiry">Copy Inquiry</button>
-      </div>
-    </form>
+    <div class="prose">
+      <h2>What to Include in Your Quote Request</h2>
+      <p>A complete first message shortens the quotation process considerably. Include the model numbers you are interested in, the estimated quantity, your country — so the correct voltage configuration is confirmed — the type of event or installation, and your expected timeline.</p>
+      <p>If you are unsure which models fit your project, describe the venue and the effects you want. The team will propose a configuration, confirm feasibility and lead time, and quote on that basis. The full sequence is described on the <a href="process.html">order process page</a>.</p>
+      <h2>Model References Ready to Send</h2>
+      <p>Browse the <a href="products.html">product catalogue</a> and open any model for its full specification table — the model number on each page is exactly what the quotation is based on.</p>
+    </div>
+    <div style="text-align:center;margin-top:44px"><a href="products.html" class="btn btn-outline">Browse the Catalogue</a></div>
   </div>
 </section>`;
-  const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'B2B Inquiry', url: SITE_ORIGIN + '/inquiry.html', description: 'Submit a B2B inquiry to QIXIN Stage Effects.' };
-  write('inquiry.html', page({ title: 'B2B Inquiry', path: 'inquiry.html', active: 'inquiry', schema,
-    keywords: 'stage equipment quotation, B2B inquiry, QIXIN stage effects quote' }, content));
+  const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Get a Quote', url: SITE_ORIGIN + '/inquiry.html', description: 'Request a QIXIN stage effects quotation via WeChat, WhatsApp, LINE, Messenger and KAKAO channels.' };
+  write('inquiry.html', page({ title: 'Get a Quote', path: 'inquiry.html', active: '', schema,
+    keywords: 'stage equipment quotation, stage effects quote request, QIXIN price inquiry' }, content));
+}
+
+/* ---------- news / guides articles ---------- */
+function fmtDate(d) {
+  const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const [y, m, day] = d.split('-');
+  return M[+m - 1] + ' ' + (+day) + ', ' + y;
+}
+
+const ARTICLES = [
+  {
+    slug: 'cold-spark-machines-guide', title: 'Cold Spark Machines: How They Work and Where They Fit',
+    cat: 'Spark Machines', date: '2026-12-12', img: 'effect-03.jpg',
+    desc: 'How cold spark machines produce low-temperature indoor spark effects, what to check before running them, and which venues they suit best.',
+    body: [
+      { p: 'Cold spark machines have become one of the most requested effects at weddings, product launches and concerts. The machines project a fountain of bright, low-temperature sparks upward from a compact stage-safe housing, and because the sparks cool almost instantly, the effect can be run close to performers, decor and audiences — always subject to the venue own safety rules.' },
+      { h: 'How the Effect Works' },
+      { p: 'A cold spark machine feeds specially manufactured powder granules through a heated head. The granules ignite on contact and are projected upward, producing a controlled fountain of sparks. Spray height, duration and timing are set on the machine and triggered through DMX512 or a wireless remote, so cues can be synchronized with music and lighting.' },
+      { h: 'Typical Use Cases' },
+      { ul: ['First dances and grand entrances at weddings', 'Product reveals and award moments at corporate events', 'Stage finales combined with CO2 and confetti', 'Photo and video moments that need a vertical highlight'] },
+      { h: 'Indoor Use and Safety' },
+      { p: 'Cold spark machines are widely used indoors because the sparks are low-temperature, but they are still an active pyrotechnic-style effect. Always operate according to the manual, obtain venue approval, keep the effect clear of flammable materials, and run a full test before the performance. Local regulations differ, so confirm the requirements for each venue in advance.' },
+      { h: 'Choosing a Model' },
+      { p: 'The QIXIN range covers compact 650W waterfall units, rotating-head machines and mobile battery-powered options, with spray heights from around 1.5 m to 5 m. Compare the specification tables in the <a href="../spark.html">spark machine category</a>, or read the <a href="../buying-guide.html">buying guide</a> to plan power and control for the whole show.' }
+    ]
+  },
+  {
+    slug: 'flame-projectors-venue-planning', title: 'Flame Projectors: Heights, Setups and Venue Planning',
+    cat: 'Flame Projectors', date: '2026-12-08', img: 'effect-05.jpg',
+    desc: 'Flame projector heights from 1 m to 10 m, single-head to five-head configurations, and the venue checks to make before programming fire effects.',
+    body: [
+      { p: 'Flame projectors create the tallest and most dramatic effects in the QIXIN range, with flame heights from 1 m up to 10 m depending on the model. They are a fixture at festivals, stadium shows and large club productions — and they demand more planning than any other effect category.' },
+      { h: 'Heights and Head Configurations' },
+      { p: 'Single-head units produce a precise vertical column, ideal for a defined stage moment. Five-head models fire several columns in sequence or together, building a wide wall of flame across a stage edge. Each head is addressed separately over DMX512, so an operator can build rising sequences rather than simple on-off hits.' },
+      { h: 'Venue Planning' },
+      { ul: ['Confirm the safe distance from the effect to the audience, decor and rigging', 'Check wind exposure for outdoor stages and adjust flame height accordingly', 'Verify the fuel or gas supply and keep a backup for long shows', 'Review local regulations for open-flame effects at the specific venue'] },
+      { h: 'Integrating Fire With the Rest of the Show' },
+      { p: 'Flame reads best when it is rare and synchronized: a single hit on a drop or a sequence at the finale. Combining short flame hits with CO2 plumes and confetti keeps the finale varied instead of repetitive. See the <a href="../flame.html">flame projector range</a> for per-model heights and power figures.' }
+    ]
+  },
+  {
+    slug: 'co2-effects-explained', title: 'CO2 Effects Explained: Jets, Guns and Gas Columns',
+    cat: 'CO2 Jets & Guns', date: '2026-12-05', img: 'effect-06.jpg',
+    desc: 'The CO2 effect family — jet machines, handheld guns, LED gas columns — and how to plan gas supply for a full show.',
+    body: [
+      { p: 'CO2 effects produce dense white plumes that catch light beautifully and dissipate in seconds. They are the standard choice for music drops, DJ booths and sports presentations because the effect is instant, repeatable and leaves no residue.' },
+      { h: 'The Effect Family' },
+      { ul: ['Jet machines — fixed plumes from the stage edge or risers, ideal for synchronized hits', 'Handheld guns — roaming effects for DJs, MCs and club performers', 'LED gas columns — upright plumes with color-changing illumination', 'Directed jets — angled downward to create rolling low clouds across a stage'] },
+      { h: 'Gas Supply Planning' },
+      { p: 'Every CO2 cue consumes gas, so the cylinder bank must be sized for the whole show plus a reserve. Connect machines to a shared supply with proper regulators, keep cylinders secured and upright, and confirm transport rules for gas at the quotation stage — regulated consumables follow separate shipping requirements.' },
+      { h: 'Where CO2 Fits Best' },
+      { p: 'CO2 is at its best in high-energy environments: club drops, festival stages, sports entrances and television faints where a quick, clean hit is needed. Browse the <a href="../co2.html">CO2 jets and guns category</a> to compare jet heights, power and control options.' }
+    ]
+  },
+  {
+    slug: 'confetti-streamer-launchers', title: 'Confetti and Streamers: Matching the Launcher to the Moment',
+    cat: 'Confetti Machines', date: '2026-12-01', img: 'effect-09.jpg',
+    desc: 'Continuous blowers, cartridge launchers, ribbon and swirl machines — how to match each confetti system to the right show moment.',
+    body: [
+      { p: 'Confetti remains the most recognizable celebratory effect on stage. Getting it right is less about the paper and more about the launcher: each system in the QIXIN range covers a different kind of moment, from slow shimmering falls to explosive bursts.' },
+      { h: 'Launcher Types' },
+      { ul: ['Continuous blowers — feed a steady stream of confetti across long passages, ideal for dance floors', 'Cartridge launchers — fire a powerful single burst from stage or truss positions', 'Ribbon and swirl machines — release slow-falling streamers that stay photogenic for longer'] },
+      { h: 'Paper, Shapes and Flight' },
+      { p: 'Rectangular metallic pieces catch light and fall fast; tissue shapes fall slower and read softer on camera; streamers travel further and untangle less. Shape and weight decide how long the effect stays in the air, so plan the paper style together with the cue length.' },
+      { h: 'Indoor Planning' },
+      { p: 'For indoor shows, agree cleanup responsibility with the venue in advance and keep blower intakes clear. For finale programming, combine a blower wall with cartridge bursts for layered coverage. Compare systems in the <a href="../confetti.html">confetti machines category</a>.' }
+    ]
+  },
+  {
+    slug: 'fog-haze-low-fog-differences', title: 'Fog, Haze and Low Fog: Choosing the Right Atmosphere',
+    cat: 'Fog & Haze', date: '2026-11-26', img: 'effect-11.jpg',
+    desc: 'Haze for light beams, fog for volume, low fog for floor-hugging atmosphere — what each machine type actually does on stage.',
+    body: [
+      { p: 'Atmosphere machines are the most misunderstood category in stage effects. Fog, haze and low fog each do a different job, and choosing the wrong one is the most common mistake in show planning.' },
+      { h: 'Haze: The Light Beam Enabler' },
+      { p: 'Haze is a fine, subtle particle layer spread evenly across the venue. It is what makes light beams and laser fans visible. A haze machine runs continuously at low output for the entire show, so fluid capacity and even distribution matter more than burst power.' },
+      { h: 'Fog: Volume on Demand' },
+      { p: 'Fog machines produce thick, fast-dispersing volumes used to hide scene changes or fill a stage for a moment. Smoke jets add fast vertical bursts that read well from a distance and pair naturally with CO2 for variety.' },
+      { h: 'Low Fog: Atmosphere at Floor Level' },
+      { p: 'Dry-ice and water-based low-fog systems produce fog that hugs the floor — the classic wedding-dance and theatrical-scene effect. Water-based machines avoid the handling requirements of dry ice and are simpler for rental fleets. Compare systems and fluid consumption in the <a href="../fog.html">fog and haze category</a>.' }
+    ]
+  },
+  {
+    slug: 'snow-foam-effects-seasonal-shows', title: 'Snow and Foam Effects for Seasonal and Themed Shows',
+    cat: 'Bubble & Snow', date: '2026-11-22', img: 'effect-13.jpg',
+    desc: 'Snow machines, foam machines and smoke bubbles — planning seasonal effects for theme events, clubs and Christmas shows.',
+    body: [
+      { p: 'Snow and foam effects carry entire themed productions: Christmas shows, winter markets, foam parties and children events. They differ from flash effects like spark and flame — they run for minutes at a time, so coverage, mess and machine placement drive the plan.' },
+      { h: 'Snow Machines' },
+      { p: 'Snow machines blow a foam-based snowfall that settles gently across a defined area. Coverage width and throw distance decide how many units an event needs; placing machines on risers or truss spreads the fall more evenly than floor placement.' },
+      { h: 'Foam and Smoke Bubbles' },
+      { p: 'Foam machines fill dance floors for party moments, while smoke bubble machines release individual bubbles filled with fog that pop into small clouds — a favorite for photo moments and children shows. Both need floor drainage planning for indoor venues.' },
+      { h: 'Planning the Mess' },
+      { p: 'Agree cleanup and floor protection with the venue before booking, and keep machines and fluid away from electronics and stage wings. The <a href="../bubble.html">bubble and snow category</a> lists output figures and tank sizes for each model.' }
+    ]
+  },
+  {
+    slug: 'dmx512-stage-effects-introduction', title: 'DMX512 for Stage Effects: A Practical Introduction',
+    cat: 'Control', date: '2026-11-18', img: 'effect-15.jpg',
+    desc: 'How DMX512 control ties stage effect machines into the lighting rig — channels, addressing and practical cue programming.',
+    body: [
+      { p: 'DMX512 is the control language of professional lighting, and most QIXIN machines speak it. Connecting effects to the same console as the lighting rig is what turns individual machines into a synchronized show.' },
+      { h: 'Why DMX for Effects' },
+      { p: 'With DMX, a spark fountain, a CO2 jet and a confetti blower become channels on the console, fired alongside lighting cues with frame-accurate timing. Manual triggering cannot deliver that precision for a programmed show.' },
+      { h: 'Channels and Addressing' },
+      { ul: ['Count the DMX channels per machine — published on every QIXIN product page', 'Assign non-overlapping start addresses across the chain', 'Group machines that fire together onto adjacent channels for easier programming', 'Keep the daisy chain terminated and avoid splitting runs'] },
+      { h: 'When There Is No Console' },
+      { p: 'For small events, remote-controlled and electric-control models cover the same needs without a console. A practical setup mixes both: DMX for the headline moments, remote for walk-around effects. The <a href="../buying-guide.html">buying guide</a> walks through full control planning.' }
+    ]
+  },
+  {
+    slug: 'stage-effects-consumables-planning', title: 'Planning Consumables for a Show Season',
+    cat: 'Consumables', date: '2026-11-15', img: 'effect-18.jpg',
+    desc: 'Spark powder, haze fluid, CO2 gas and confetti paper — estimating, storing and reordering the consumables behind every effect show.',
+    body: [
+      { p: 'Effects machines are only half of the running cost. Every show consumes powder, fluid, gas and paper, and running short mid-season is the most avoidable failure in event production.' },
+      { h: 'Know What Each Machine Uses' },
+      { ul: ['Spark machines — spark powder, consumed per second of spray time', 'Haze and fog machines — water-based fluid, consumed per hour of running', 'CO2 effects — gas cylinders, consumed per cue and refilled or swapped', 'Confetti machines — paper and streamers, consumed per cue'] },
+      { h: 'Estimating Per Show' },
+      { p: 'Build the estimate from the cue sheet: count seconds of spark time, hours of haze running and the number of bursts, then add a spare margin of at least twenty percent. Track consumption per show for the first few events — real figures beat estimates quickly.' },
+      { h: 'Storage and Reordering' },
+      { p: 'Store powder and fluid sealed and dry, keep cylinders upright and secured, and keep paper flat. The <a href="../consumables.html">consumables and accessories category</a> covers fluids, papers, cylinders, cables and rigging accessories — reorder through the same channel used for machines.' }
+    ]
+  },
+  {
+    slug: 'sourcing-stage-effects-china-checklist', title: 'Sourcing Stage Effects Equipment from China: A B2B Checklist',
+    cat: 'B2B Sourcing', date: '2026-11-20', img: 'effect-02.jpg',
+    desc: 'A practical checklist for international buyers evaluating Chinese stage effect manufacturers — specifications, customization, packing and the order path.',
+    body: [
+      { p: 'Guangzhou is one of the world largest production hubs for entertainment technology, and stage effects are a core part of that cluster. For an international buyer, the difference between suppliers shows up in how much detail they publish and how the order is run.' },
+      { h: 'What a Good Supplier Publishes' },
+      { ul: ['Full specification tables per model — power, control, spray heights, weights', 'Both product size and packing size, for truck-pack and warehouse planning', 'Voltage options — 110V and 220V configurations for the destination market', 'Control options — DMX512, remote, electric and manual per model'] },
+      { h: 'Customization and OEM' },
+      { p: 'Branding, housing color, voltage configuration and control options are commonly negotiable. The practical test is process: a serious manufacturer confirms feasibility and lead time before quoting rather than promising everything at first contact. See the <a href="../capabilities.html">manufacturing and OEM page</a> for how QIXIN runs this.' },
+      { h: 'The Order Path' },
+      { p: 'A clean B2B order runs inquiry, configuration confirmation, quotation, production and shipment, with trade terms agreed in writing before production starts. The full sequence is on the <a href="../process.html">order process page</a>, and the <a href="../inquiry.html">quote request page</a> lists the direct contact channels to start it.' }
+    ]
+  }
+];
+
+function newsCard(a) {
+  return `<a class="news-card" href="news/${a.slug}.html">
+    <div class="news-media"><img src="assets/images/products/${a.img}" alt="${esc(a.title)}" loading="lazy"><span class="news-cat">${esc(a.cat)}</span></div>
+    <div class="news-body">
+      <div class="news-date">${fmtDate(a.date)}</div>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.desc)}</p>
+      <span class="cat-link">Read Article →</span>
+    </div>
+  </a>`;
+}
+
+function articleBlocks(a) {
+  return a.body.map(b => {
+    if (b.h) return `<h2>${b.h}</h2>`;
+    if (b.ul) return `<ul>${b.ul.map(li => `<li>${li}</li>`).join('')}</ul>`;
+    return `<p>${b.p}</p>`;
+  }).join('');
+}
+
+function pageUrl(n) { return n === 1 ? 'news.html' : 'news-' + n + '.html'; }
+
+function buildNews() {
+  const PER = 9;
+  const totalPages = Math.max(1, Math.ceil(ARTICLES.length / PER));
+  for (let n = 1; n <= totalPages; n++) {
+    const items = ARTICLES.slice((n - 1) * PER, n * PER);
+    let pager = '<div class="pager">';
+    if (n > 1) pager += `<a href="${pageUrl(n - 1)}">‹</a>`;
+    for (let i = 1; i <= totalPages; i++) pager += i === n ? `<span class="active">${i}</span>` : `<a href="${pageUrl(i)}">${i}</a>`;
+    if (n < totalPages) pager += `<a href="${pageUrl(n + 1)}">›</a>`;
+    pager += '</div>';
+    const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>News</div>
+    <h1>News &amp; Guides</h1>
+    <p>Practical guides and industry notes on stage special effects equipment — sparks, flame, CO2, confetti, atmosphere and B2B sourcing.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="news-grid">${items.map(a => newsCard(a)).join('')}</div>
+    ${pager}
+  </div>
+</section>`;
+    const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: 'News & Guides — QIXIN', url: SITE_ORIGIN + '/' + pageUrl(n),
+      description: 'Guides and industry notes on stage special effects equipment.',
+      mainEntity: { '@type': 'ItemList', numberOfItems: items.length,
+        itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: (n - 1) * PER + i + 1, name: a.title, url: SITE_ORIGIN + '/news/' + a.slug + '.html' })) } };
+    write(pageUrl(n), page({ title: n === 1 ? 'News & Guides' : 'News & Guides — Page ' + n, path: pageUrl(n), active: 'news', schema,
+      description: 'QIXIN news and guides: cold spark machines, flame projectors, CO2 effects, confetti, fog and haze, DMX control, consumables and B2B sourcing guides.',
+      keywords: 'stage effects guides, cold spark machine guide, flame projector safety, CO2 effects explained, confetti launcher types, fog haze differences, DMX512 stage effects',
+      image: items[0].img }, content));
+  }
+  ARTICLES.forEach(a => {
+    const B = '../';
+    const body = articleBlocks(a);
+    const content = `
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="${B}index.html">Home</a><span>/</span><a href="${B}news.html">News</a><span>/</span>Article</div>
+    <div class="news-date" style="margin-bottom:12px">${esc(a.cat)} · ${fmtDate(a.date)}</div>
+    <h1>${esc(a.title)}</h1>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="prose">${body}</div>
+    <div style="text-align:center;margin-top:44px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+      <a href="${B}products.html" class="btn btn-outline">Browse Products</a>
+      <a href="${B}inquiry.html" class="btn">Get a Quote</a>
+    </div>
+  </div>
+</section>`;
+    const schema = [
+      { '@context': 'https://schema.org', '@type': 'Article',
+        headline: a.title, description: a.desc,
+        image: SITE_ORIGIN + '/assets/images/products/' + a.img,
+        datePublished: a.date, dateModified: a.date,
+        mainEntityOfPage: SITE_ORIGIN + '/news/' + a.slug + '.html',
+        publisher: { '@type': 'Organization', name: SITE.company } },
+      crumbSchema([
+        { name: 'Home', url: '' },
+        { name: 'News', url: 'news.html' },
+        { name: a.title }
+      ])
+    ];
+    write('news/' + a.slug + '.html', page({ title: a.title, path: 'news/' + a.slug + '.html', active: 'news', schema, base: B,
+      description: a.desc, keywords: a.title + ', ' + a.cat + ', stage effects, QIXIN', image: a.img }, content));
+  });
 }
 
 /* APPLICATIONS */
@@ -709,7 +925,7 @@ function buildApplications() {
       <p>Indoor venues need special attention to ceiling height, ventilation and fire-safety rules — which is why cold spark fountains and water-based low fog are the most requested indoor effects. Outdoor venues generally allow larger flame heights, confetti cannons and CO2 plumes, subject to local regulations and audience distances.</p>
       <p>All DMX-compatible QIXIN machines can share a single control console, so effect cues stay synchronized with lighting and music. For smaller events, remote-controlled models allow manual triggering without a console.</p>
       <h2>Build Your Package</h2>
-      <p>Browse the categories above to shortlist models for your venue type, then send the model list through the <a href="inquiry.html">inquiry form</a>. The sales team will confirm compatibility, voltage and configuration for your project.</p>
+      <p>Browse the categories above to shortlist models for your venue type, then send the model list through the <a href="inquiry.html">quote request page</a>. The sales team will confirm compatibility, voltage and configuration for your project.</p>
     </div>
   </div>
 </section>`;
@@ -746,7 +962,7 @@ function buildCapabilities() {
       <h3>Engineering and Control</h3>
       <p>Machines are engineered for professional touring and installation use. Control options across the range include DMX512, wireless remote, electric control and manual operation. Most models are available in AC110V or AC220V so equipment can be configured for the destination market.</p>
       <h2>OEM &amp; Customization</h2>
-      <p>Customization — such as branding, housing color, voltage configuration, control options and effect parameters — is discussed case by case. Send the target models and your requirements through the <a href="inquiry.html">inquiry form</a>; engineering feasibility and lead time are confirmed before quotation.</p>
+      <p>Customization — such as branding, housing color, voltage configuration, control options and effect parameters — is discussed case by case. Send the target models and your requirements through the <a href="inquiry.html">quote request page</a>; engineering feasibility and lead time are confirmed before quotation.</p>
       <h2>Packing &amp; Export</h2>
       <p>Every product page publishes both product size and packing size, so integrators can plan truck packs and storage in advance. Machines are packed in export cartons; shipping options and trade terms are confirmed with the sales team during the inquiry process.</p>
       <h2>How an Order Works</h2>
@@ -788,7 +1004,7 @@ function buildFaq() {
     ['Can different effect machines run together?',
      'Yes — DMX-compatible machines can be connected to one DMX console and fired in synchronized scenes with lighting cues. For simple setups, remote-controlled models can be triggered manually.'],
     ['Do you offer OEM or customization?',
-     'Yes — customization such as branding, housing color, voltage configuration and control options is discussed case by case. Send your requirements through the inquiry form and feasibility plus lead time will be confirmed before quotation.'],
+     'Yes — customization such as branding, housing color, voltage configuration and control options is discussed case by case. Send your requirements through the quote request page and feasibility plus lead time will be confirmed before quotation.'],
     ['Do you work with international buyers?',
      'Yes — this English catalogue is prepared for international B2B buyers. Shipping options and trade terms are confirmed with the sales team during the inquiry process.'],
     ['What should my inquiry include?',
@@ -857,7 +1073,7 @@ function buildGuide() {
       <h2>Check Safety and Compliance</h2>
       <p>Operate every machine according to its manual, train the operators who will fire the cues, obtain venue approval for indoor effects, and follow local fire regulations. Running a full test before each show is standard practice for professional productions.</p>
       <h2>Shortlist and Inquire</h2>
-      <p>Use the catalogue filters to shortlist models by category, open each product page for the full specification table, then send the model list, quantities and country through the <a href="inquiry.html">inquiry form</a> — the team will confirm configuration, voltage and pricing.</p>
+      <p>Use the catalogue filters to shortlist models by category, open each product page for the full specification table, then send the model list, quantities and country through the <a href="inquiry.html">quote request page</a> — the team will confirm configuration, voltage and pricing.</p>
     </div>
     <div style="text-align:center;margin-top:44px"><a href="products.html" class="btn">Browse the Catalogue</a></div>
   </div>
@@ -875,8 +1091,9 @@ function buildGuide() {
 function buildSiteMap() {
   const rows = [
     ['Home', 'index.html'], ['Product Catalogue', 'products.html'], ['Applications', 'applications.html'],
-    ['Manufacturing & OEM', 'capabilities.html'], ['Order Process', 'process.html'], ['Buying Guide', 'buying-guide.html'], ['FAQ', 'faq.html'],
-    ['About Us', 'about.html'], ['B2B Inquiry', 'inquiry.html'], ['Contact', 'contact.html']
+    ['Manufacturing & OEM', 'capabilities.html'], ['Order Process', 'process.html'], ['News & Guides', 'news.html'],
+    ['Buying Guide', 'buying-guide.html'], ['FAQ', 'faq.html'],
+    ['About Us', 'about.html'], ['Get a Quote', 'inquiry.html'], ['Contact', 'contact.html']
   ].concat(CATEGORIES.map(c => [c.name, c.id + '.html'])).concat([['HTML Site Map', 'sitemap.html']]);
   const main = rows.map((r, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td><a href="${r[1]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td></tr>`).join('');
   const prodRows = PRODUCTS.map((p, i) => `<tr><td>${i + 1}</td><td><a href="products/${p.id}.html">${esc(p.model)} ${esc(p.name)}</a></td><td>${esc(catById(p.cat).name)}</td></tr>`).join('');
@@ -894,6 +1111,8 @@ function buildSiteMap() {
     <table class="spec-table"><thead><tr><th>#</th><th>Page</th><th>File</th></tr></thead><tbody>${main}</tbody></table>
     <div class="section-head" style="margin-top:60px"><div class="section-kicker">Catalogue</div><h2>All Products</h2></div>
     <table class="spec-table"><thead><tr><th>#</th><th>Product</th><th>Category</th></tr></thead><tbody>${prodRows}</tbody></table>
+    <div class="section-head" style="margin-top:60px"><div class="section-kicker">News</div><h2>Articles &amp; Guides</h2></div>
+    <table class="spec-table"><thead><tr><th>#</th><th>Article</th><th>Category</th></tr></thead><tbody>${ARTICLES.map((a, i) => `<tr><td>${i + 1}</td><td><a href="news/${a.slug}.html">${esc(a.title)}</a></td><td>${esc(a.cat)}</td></tr>`).join('')}</tbody></table>
   </div>
 </section>`;
   const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Site Map', url: SITE_ORIGIN + '/sitemap.html' };
@@ -958,8 +1177,9 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   write('robots.txt', robot);
 
-  const urls = ['index.html', 'products.html', 'applications.html', 'capabilities.html', 'process.html', 'faq.html', 'buying-guide.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
+  const urls = ['index.html', 'products.html', 'applications.html', 'capabilities.html', 'process.html', 'news.html', 'faq.html', 'buying-guide.html', 'about.html', 'inquiry.html', 'contact.html', 'sitemap.html']
     .concat(CATEGORIES.map(c => c.id + '.html'))
+    .concat(ARTICLES.map(a => 'news/' + a.slug + '.html'))
     .concat(PRODUCTS.map(p => 'products/' + p.id + '.html'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -978,8 +1198,9 @@ ${urls.map(u => `  <url>\n    <loc>${SITE_ORIGIN}/${u === 'index.html' ? '' : u}
     ['How to Order', '/process.html', 'Eight-step B2B order process: inquiry, configuration, quotation, production, packing, shipment and after-sales.'],
     ['Stage Effects Buying Guide', '/buying-guide.html', 'Venue planning, effect selection, power and control planning, consumables budgeting and safety.'],
     ['FAQ', '/faq.html', 'Voltage, control, spark indoor use, consumables, OEM and ordering questions answered.'],
+    ['News & Guides', '/news.html', 'Guides on spark, flame, CO2, confetti, fog, snow, DMX control, consumables and B2B sourcing.'],
     ['About', '/about.html', 'Company profile of Guangzhou Qixin Stage Equipment Co., Ltd.'],
-    ['Inquiry', '/inquiry.html', 'B2B inquiry form plus WeChat, WhatsApp, LINE, Messenger and KAKAO channels.'],
+    ['Get a Quote', '/inquiry.html', 'Quote request channels: WeChat, WhatsApp, LINE, Messenger and KAKAO.'],
     ['Contact', '/contact.html', 'Contact channels for product inquiries and technical support.']
   ];
   const llms = [
@@ -1026,6 +1247,7 @@ buildDetails();
 buildApplications();
 buildCapabilities();
 buildProcess();
+buildNews();
 buildFaq();
 buildGuide();
 buildAbout();

@@ -11,8 +11,9 @@
 - [How to Order](https://qixin.gosite.com.cn/process.html): Eight-step B2B order process: inquiry, configuration, quotation, production, packing, shipment and after-sales.
 - [Stage Effects Buying Guide](https://qixin.gosite.com.cn/buying-guide.html): Venue planning, effect selection, power and control planning, consumables budgeting and safety.
 - [FAQ](https://qixin.gosite.com.cn/faq.html): Voltage, control, spark indoor use, consumables, OEM and ordering questions answered.
+- [News & Guides](https://qixin.gosite.com.cn/news.html): Guides on spark, flame, CO2, confetti, fog, snow, DMX control, consumables and B2B sourcing.
 - [About](https://qixin.gosite.com.cn/about.html): Company profile of Guangzhou Qixin Stage Equipment Co., Ltd.
-- [Inquiry](https://qixin.gosite.com.cn/inquiry.html): B2B inquiry form plus WeChat, WhatsApp, LINE, Messenger and KAKAO channels.
+- [Get a Quote](https://qixin.gosite.com.cn/inquiry.html): Quote request channels: WeChat, WhatsApp, LINE, Messenger and KAKAO.
 - [Contact](https://qixin.gosite.com.cn/contact.html): Contact channels for product inquiries and technical support.
 
 ## Product Categories

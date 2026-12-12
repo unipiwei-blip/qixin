@@ -1,0 +1,15 @@
+# QIXIN Stage Effects — robots.txt
+User-agent: *
+Allow: /
+Allow: /assets/
+
+User-agent: Baiduspider
+Allow: /
+Allow: /assets/
+
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+
+Host: https://qixin.gosite.com.cn
+Sitemap: https://qixin.gosite.com.cn/sitemap.xml
